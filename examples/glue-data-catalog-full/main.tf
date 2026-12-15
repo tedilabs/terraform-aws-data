@@ -91,7 +91,7 @@ locals {
 
 module "kms_key" {
   source  = "tedilabs/secret/aws//modules/kms-key"
-  version = "~> 0.7.0"
+  version = "~> 0.8.2"
 
   name        = "example-glue"
   aliases     = ["alias/example-glue"]
