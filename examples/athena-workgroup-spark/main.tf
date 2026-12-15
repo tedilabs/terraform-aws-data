@@ -18,7 +18,7 @@ resource "aws_kms_key" "this" {
 
 module "bucket" {
   source  = "tedilabs/s3/aws//modules/bucket"
-  version = "~> 0.1.0"
+  version = "~> 0.5.1"
 
   name          = "tedilabs-terraform-aws-data-examples-athena-workgroup-spark"
   force_destroy = true
