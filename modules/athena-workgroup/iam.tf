@@ -31,10 +31,10 @@ locals {
 ###################################################
 
 module "role__iam_identity_center" {
-  count = (var.iam_identity_center.enabled && var.iam_identity_center.default_service_role.enabled) ? 1 : 0
-
   source  = "tedilabs/account/aws//modules/iam-role"
   version = "~> 0.35.0"
+
+  count = (var.iam_identity_center.enabled && var.iam_identity_center.default_service_role.enabled) ? 1 : 0
 
   name = coalesce(
     var.iam_identity_center.default_service_role.name,
@@ -98,10 +98,10 @@ module "role__iam_identity_center" {
 
 
 module "role__spark" {
-  count = (local.engine_type == "APACHE_SPARK" && var.default_spark_execution_role.enabled) ? 1 : 0
-
   source  = "tedilabs/account/aws//modules/iam-role"
   version = "~> 0.35.0"
+
+  count = (local.engine_type == "APACHE_SPARK" && var.default_spark_execution_role.enabled) ? 1 : 0
 
   name = coalesce(
     var.default_spark_execution_role.name,
