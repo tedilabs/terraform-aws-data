@@ -32,7 +32,7 @@ locals {
 
 module "role__iam_identity_center" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = (var.iam_identity_center.enabled && var.iam_identity_center.default_service_role.enabled) ? 1 : 0
 
@@ -99,7 +99,7 @@ module "role__iam_identity_center" {
 
 module "role__spark" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = (local.engine_type == "APACHE_SPARK" && var.default_spark_execution_role.enabled) ? 1 : 0
 
