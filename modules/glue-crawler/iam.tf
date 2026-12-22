@@ -22,7 +22,7 @@ locals {
 
 module "role" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = var.default_service_role.enabled ? 1 : 0
 
